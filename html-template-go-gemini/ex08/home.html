@@ -1,0 +1,14 @@
+{{define "title"}}
+Lista de todos os produtos
+{{end}}
+
+{{define "content"}}
+<h1>📦 Produtos Disponíveis</h1>
+<ul>
+    {{range .Products}}
+        <li>{{.Name}} - R${{.Price | printf "%.2f"}}</li> 
+    {{else}}
+        <li>❌ Nenhum produto cadastrado</li>
+    {{end}}
+</ul>
+{{end}}

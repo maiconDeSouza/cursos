@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Detalhes do Produto</h1>
+<ul>
+    <li>ID: {{.ID}} - {{.Name}} - R${{.Price | printf "%.2f"}}</li> 
+</ul>
+<a href="/">Voltar para a listagem</a>
+{{end}}
