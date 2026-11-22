@@ -1,0 +1,9 @@
+{{block "loop" .}}
+<ul>
+    {{range .List}}
+        <li>{{.Title}} - Concluída? {{ .StatusText }}</li>
+    {{else}}
+        <li>Não há tarefas</li>
+    {{end}}
+</ul>
+{{end}}

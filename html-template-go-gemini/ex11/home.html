@@ -1,0 +1,15 @@
+{{define "title"}}
+{{.Title}}
+{{end}}
+
+{{define "h1"}}
+{{.H1}}
+{{end}}
+
+{{define "content"}}
+<form action="/details/" method="get">
+    <input type="text" name="name">
+    <button type="submit">Buscar</button>
+</form>
+{{template "loop" .}}
+{{end}}
