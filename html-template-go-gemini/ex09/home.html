@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas</title>
+</head>
+<body>
+    <h1>Lista de Tarefas</h1>
+    <h2>Concluídas</h2>
+    <ul>
+        {{range .}}
+            {{if .Done}}
+                <li>{{.Title}} - Concluída? {{ .StatusText }}</li>
+            {{end}}
+        {{end}}
+    </ul>
+    <h2>Não Concluídas</h2>
+    <ul>
+        {{range .}}
+            {{if not .Done}}
+                <li>{{.Title}} - Concluída? {{ .StatusText }}</li>
+            {{end}}
+        {{end}}
+    </ul>
+</body>
+</html>

@@ -103,7 +103,7 @@ func (h *Handler) Register(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	homeTmpl, err := template.ParseFiles(
-		"./ex07/home.html",
+		"./ex08/home.html",
 		"./ex08/base.html",
 	)
 	if err != nil {
