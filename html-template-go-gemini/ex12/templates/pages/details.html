@@ -1,0 +1,21 @@
+{{define "title"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "h2"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "content"}}
+<div class="details">
+    <article class="card">
+        <h3>{{.Book.Title}}</h3>
+        <div>
+            <p><b>Total de Páginas:</b>{{.Book.TotalPages}}</p>
+            <p><b>Páginas lidas:</b>{{.Book.ReadPages}}</p>
+            <p><b>Tempo estimado:</b> {{ daysLeft .Book.TotalPages .Book.ReadPages }}</p>
+            <p><b><a href="/edit/{{.Book.ID}}" class="edit">Editar</a></b></p>
+        </div>
+    </article>
+</div>
+{{end}}

@@ -1,0 +1,26 @@
+{{define "title"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "h2"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "content"}}
+<ul>
+    {{range .Books}}
+    <li class="card">
+        <a href="/{{.ID}}">
+            <article>
+                <h3>{{.Title}}</h3>
+                <div>
+                    <p><b>Total de Páginas:</b>{{.TotalPages}}</p>
+                    <p><b>Páginas lidas:</b>{{.ReadPages}}</p>
+                    <p><b><a href="/edit/{{.Book.ID}}" class="edit">Editar</a></b></p>
+                </div>
+            </article>
+        </a>
+    </li>
+    {{end}}
+</ul>
+{{end}}

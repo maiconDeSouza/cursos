@@ -1,0 +1,23 @@
+{{define "title"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "h2"}}
+{{.PageTitle}}
+{{end}}
+
+{{define "content"}}
+<div class="details">
+    <article class="card">
+        <h3>{{.Book.Title}}</h3>
+        <div>
+            <p><b>Total de Páginas:</b>{{.Book.TotalPages}}</p>
+            <form action="/update/{{.Book.ID}}" method="POST">
+                <label for="pg"><b>Páginas lidas:</b></label>
+                <input type="number" id="pg" name="pg" required>
+                <button type="submit">Salvar</button>
+            </form>
+        </div>
+    </article>
+</div>
+{{end}}
