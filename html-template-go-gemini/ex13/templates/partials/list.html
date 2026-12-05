@@ -1,0 +1,9 @@
+{{define "list"}}
+<ul class="list">
+    {{range .Rooms}}
+        <li>
+            {{template "article" .}}
+        </li>
+    {{end}}
+</ul>
+{{end}}
