@@ -25,6 +25,10 @@ type Service struct {
 func NewService(books *[]model.Book) *Service {
 	funcMap := template.FuncMap{
 		"daysLeft": func(totalPages, readPages int) string {
+			if totalPages == readPages {
+				return "Você terminou"
+			}
+
 			remaining := totalPages - readPages
 			if remaining <= 0 {
 				return "Calculo errado"

@@ -16,7 +16,7 @@
                 <div>
                     <p><b>Total de Páginas:</b>{{.TotalPages}}</p>
                     <p><b>Páginas lidas:</b>{{.ReadPages}}</p>
-                    <p><b><a href="/edit/{{.Book.ID}}" class="edit">Editar</a></b></p>
+                    <p><b>Tempo estimado:</b> {{ daysLeft .TotalPages .ReadPages }}</p>
                 </div>
             </article>
         </a>
