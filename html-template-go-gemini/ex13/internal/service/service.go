@@ -101,11 +101,12 @@ func (s *Service) Details(idStr string) (*model.PagesDetails, error) {
 		panic(err)
 	}
 
-	r := &model.Room{}
+	r := model.Room{}
+	rooms := *s.Rooms
 
-	for _, room := range *s.Rooms {
+	for _, room := range rooms {
 		if room.ID == uuid {
-			r = &room
+			r = room
 		}
 	}
 

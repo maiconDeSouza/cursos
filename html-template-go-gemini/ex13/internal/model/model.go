@@ -158,7 +158,7 @@ type Pages struct {
 }
 
 type PagesDetails struct {
-	Room     *Room
+	Room     Room
 	Template *template.Template
 	Title    string
 }

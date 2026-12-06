@@ -4,6 +4,7 @@ import (
 	"curso/ex13/internal/service"
 	"fmt"
 	"net/http"
+	"strings"
 )
 
 type HaldlerInterface interface {
@@ -46,8 +47,14 @@ func (h *Handler) Details(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Available(w http.ResponseWriter, r *http.Request) {
-	res := r.FormValue("res")
-	idStr := r.FormValue("idStr")
+	res := strings.TrimSpace(r.FormValue("res"))
+	idStr := strings.TrimSpace(r.FormValue("idStr"))
+
+	if res == "" || idStr == "" {
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	}
+
 	if err := h.service.Available(res, idStr); err != nil {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
@@ -57,7 +64,12 @@ func (h *Handler) Available(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) Release(w http.ResponseWriter, r *http.Request) {
-	idStr := r.FormValue("idStr")
+	idStr := strings.TrimSpace(r.FormValue("idStr"))
+	if idStr == "" {
+		http.Redirect(w, r, "/", http.StatusFound)
+		return
+	}
+
 	if err := h.service.Release(idStr); err != nil {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
