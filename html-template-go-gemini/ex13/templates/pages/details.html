@@ -1,0 +1,26 @@
+{{define "title"}}
+    {{.Title}} 
+{{end}}
+{{define "content"}}
+<div class="title-details">
+    <h2>Detalhe da sala</h2>
+    <h1>{{.Room.Name}}</h1>
+</div>
+<article class="card-details">
+    <header>
+        <h3>{{.Room.Name}} - Capacidade: {{.Room.Capacity}} - {{ capacityLabel .Room.Capacity }}</h3>
+        <p class="{{if .Room.Booked}}status-reserved{{else}}status-available{{end}}">
+            Status Atual: {{ statusBadge .Room.Booked }} {{if .Room.Booked}} - Para: {{.Room.BookedBy}} {{end}}
+        </p>
+    </header>
+    <hr>
+    <footer>
+        <h4>Ação de Reserva</h4>
+        {{if .Room.Booked}}
+            {{block "reserved" .}}{{end}}
+        {{else}}
+            {{block "available" .}}{{end}}
+        {{end}}
+    </footer>
+</article>
+{{end}}

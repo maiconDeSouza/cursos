@@ -44,6 +44,87 @@
     gap: 1rem;
 }
 
+.title-details {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    border: 3px solid var(--border-card);
+    border-radius: 7px;
+}
+
+.card-details header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.status-reserved {
+    padding: 1rem;
+    border-radius: 7px;
+    background-color: var(--danger);
+    color: var(--body);
+    font-weight: 900;
+    
+}
+
+.status-available {
+    padding: 1rem;
+    border-radius: 7px;
+    background-color: var(--success);
+    color: var(--body);
+    font-weight: 900;
+}
+
+.card-details footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card-details footer form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.card-details footer form button {
+    cursor: pointer;
+}
+
+.card-details footer .form-available input {
+    width: 16rem;
+    padding: .25rem 1rem;
+    border: 3px solid var(--border-card);
+    border-radius: 7px;
+}
+
+.card-details footer .form-available button {
+    padding: .5rem 2rem;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--header);
+    color: var(--body);
+    font-weight: 900;
+}
+
+.card-details footer .form-reserved button {
+    padding: .5rem 2rem;
+    border: none;
+    border-radius: 7px;
+    background-color: var(--danger);
+    color: var(--body);
+    font-weight: 900;
+}
+
 .available {
     padding: .25rem;
     border-radius: 7px;

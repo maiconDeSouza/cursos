@@ -4,16 +4,19 @@
         <h2>{{.Name}}</h2>
         <p>Capacidade: {{.Capacity}}</p>
         <p>
+            Para: {{.BookedBy}}
+        </p>
+        <p>
             Status: 
             {{if .Booked}}
-                <span class="available">{{ statusBadge .Booked }}</span>
-            {{else}}
                 <span class="reserved">{{ statusBadge .Booked }}</span>
+            {{else}}
+                <span class="available">{{ statusBadge .Booked }}</span>
             {{end}}
         </p>
     </header>
     <footer>
-        <a href="" class="btn">Detalhes</a>
+        <a href="/{{.ID}}" class="btn">Detalhes</a>
     </footer>
 </article>
 {{end}}

@@ -1,0 +1,7 @@
+{{define "available"}}
+<form action="/available" method="post" class="form-available">
+    <label for="responsible">Responsável:</label>
+    <input type="text" name="res">
+    <button type="submit" name="idStr" value="{{.Room.ID}}" class="btn-available">Reservar</button>
+</form>
+{{end}}

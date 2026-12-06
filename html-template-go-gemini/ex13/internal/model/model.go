@@ -156,3 +156,9 @@ type Pages struct {
 	Template *template.Template
 	Title    string
 }
+
+type PagesDetails struct {
+	Room     *Room
+	Template *template.Template
+	Title    string
+}

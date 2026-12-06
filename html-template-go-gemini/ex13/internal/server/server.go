@@ -25,6 +25,10 @@ func (s *Server) Routes() {
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", fs))
 
 	s.mux.HandleFunc("GET /", s.handler.Home)
+	s.mux.HandleFunc("GET /{uuid}", s.handler.Details)
+	s.mux.HandleFunc("POST /available", s.handler.Available)
+	s.mux.HandleFunc("POST /release", s.handler.Release)
+	s.mux.HandleFunc("GET /filter", s.handler.Filter)
 }
 
 func (s *Server) Run() {
