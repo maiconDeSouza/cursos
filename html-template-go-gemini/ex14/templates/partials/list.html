@@ -1,0 +1,16 @@
+{{define "list"}}
+<li>
+    <article>
+        <h2>{{.Name}}</h2>
+        <span class="coast">{{.Cost}}</span>
+        <p><b>Tipo:</b> <span class="{{colorType .Type}}">{{.Type}}</span></p>
+        <p><b>Raridade:</b> <span class="{{colorRarity .Rarity}}">{{.Rarity}}</span></p>
+        <b>Efeitos</b>
+        <ul>
+            {{range .Effects}}
+                <li>{{.}}</li>
+            {{end}}
+        </ul>
+    </article>
+</li>
+{{end}}

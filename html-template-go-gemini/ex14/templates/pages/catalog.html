@@ -1,0 +1,11 @@
+{{define "title"}}
+    {{.Title}}
+{{end}}
+
+{{define "content"}}
+<div class="home">
+    <h1 class="h1">{{.Title}}</h1>
+    {{block "nav-types" .}}{{end}}
+    {{block "card-list" .}}{{end}}
+</div>
+{{end}}

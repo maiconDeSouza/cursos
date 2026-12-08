@@ -1,0 +1,24 @@
+{{define "nav-types"}}
+<nav class="nav-types">
+    <ul>
+        <li>
+            <a href="/catalog" class="{{if eq .ActiveFilter "All"}}active{{end}}">All</a>
+        </li>
+        <li>
+            <a href="/catalog/filter?f=Feitiço" class="{{if eq .ActiveFilter "Feitiço"}}active{{end}}">Feitiço</a>
+        </li>
+        <li>
+            <a href="/catalog/filter?f=Criatura" class="{{if eq .ActiveFilter "Criatura"}}active{{end}}">Criatura</a>
+        </li>
+        <li>
+            <a href="/catalog/filter?f=Artefato" class="{{if eq .ActiveFilter "Artefato"}}active{{end}}">Artefato</a>
+        </li>
+        <li>
+            <a href="/catalog/filter?f=Encantamento" class="{{if eq .ActiveFilter "Encantamento"}}active{{end}}">Encantamento</a>
+        </li>
+        <li>
+            <a href="/catalog/filter?f=Terreno" class="{{if eq .ActiveFilter "Terreno"}}active{{end}}">Terreno</a>
+        </li>
+    </ul>
+</nav>
+{{end}}

@@ -1,0 +1,7 @@
+{{define "card-list"}}
+<ul class="card-list">
+        {{range .Cards}}
+            {{block "list" .}}{{end}}
+        {{end}}
+    </ul>
+{{end}}
