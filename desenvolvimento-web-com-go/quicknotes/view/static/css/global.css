@@ -1,0 +1,39 @@
+:root {
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-300: #d1d5db;
+        --gray-700: #4e4e4e;
+        --blue-50: #eff6ff;
+        --blue-700: #1d4ed8;
+
+        --black: #333333;
+        --white: white; 
+        
+        --ff-primary: 'Roboto', sans-serif;
+        --ff-secondary: 'Indie Flower', cursive;
+        --fw-light: 300;
+        --fw-normal: 400;
+        --fw-bold: 700;
+    }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: var(--ff-primary)
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 70rem;
+    padding: 1rem;
+}
+
+body {
+    display: grid;
+    min-height: 100dvh;
+    grid-template-rows: 12rem 1fr 4.5rem;
+    background-color: var(--gray-300);
+}

@@ -1,0 +1,40 @@
+header.header {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+header.header .logo {
+    text-align: center;
+    font-size: 3rem;
+    font-family: var(--ff-secondary);
+    padding: 1rem;
+    color: var(--gray-700);
+}
+
+header.header nav {
+    background-color: var(--white);
+    padding: .5rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+header.header nav ul {
+    display: flex;
+    gap: 1rem;
+}
+
+header.header nav ul li a {
+    color: var(--blue-700);
+}
+
+footer.footer div {
+    background-color: var(--white);
+    padding: .2rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+footer.footer div p {
+    text-align: center;
+}
