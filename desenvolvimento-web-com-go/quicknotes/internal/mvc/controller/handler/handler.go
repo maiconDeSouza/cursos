@@ -2,9 +2,16 @@ package handler
 
 import (
 	"html/template"
+	"log/slog"
 	"net/http"
+	"os"
 	"time"
 )
+
+type TemplateData struct {
+	Date string
+	Note string
+}
 
 type HandlerInterface interface {
 	Home(w http.ResponseWriter, r *http.Request)
@@ -12,60 +19,66 @@ type HandlerInterface interface {
 }
 
 type Handler struct {
+	templateHome *template.Template
+	templateView *template.Template
 }
 
 func NewHandler() *Handler {
-	return &Handler{}
-}
-
-type TemplateData struct {
-	Date string
-	Note string
-}
-
-func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
-	n := time.Now()
-	td := &TemplateData{
-		Date: n.Format("02/01/2006"),
-	}
-
-	p := []string{
+	// funcMap := template.FuncMap{}
+	pHome := []string{
 		"./internal/mvc/view/templates/base/base.html",
 		"./internal/mvc/view/templates/partials/header.html",
 		"./internal/mvc/view/templates/pages/home.html",
 	}
 
-	// funcMap := template.FuncMap{}
-
-	t, err := template.New("base").ParseFiles(p...)
+	tHome, err := template.New("base").ParseFiles(pHome...)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		slog.Error("falha ao iniciar template home", slog.Any("error", err))
+		os.Exit(1)
 	}
 
-	if err := t.ExecuteTemplate(w, "base.html", td); err != nil {
+	pView := []string{
+		"./internal/mvc/view/templates/base/base.html",
+		"./internal/mvc/view/templates/partials/header.html",
+		"./internal/mvc/view/templates/pages/view.html",
+	}
+
+	tView, err := template.New("base").ParseFiles(pView...)
+	if err != nil {
+		slog.Error("falha ao iniciar template view", slog.Any("error", err))
+		os.Exit(1)
+	}
+
+	return &Handler{
+		templateHome: tHome,
+		templateView: tView,
+	}
+}
+
+func (h *Handler) newDate() string {
+	n := time.Now()
+	return n.Format("02/01/2006")
+}
+
+func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
+	td := &TemplateData{
+		Date: h.newDate(),
+	}
+
+	if err := h.templateHome.ExecuteTemplate(w, "base.html", td); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
 
 func (h *Handler) View(w http.ResponseWriter, r *http.Request) {
 	note := r.PathValue("note")
-	n := time.Now()
+
 	td := &TemplateData{
-		Date: n.Format("02/01/2006"),
+		Date: h.newDate(),
 		Note: note,
 	}
 
-	p := []string{
-		"./internal/mvc/view/templates/base/base.html",
-		"./internal/mvc/view/templates/pages/view.html",
-	}
-
-	t, err := template.New("base").ParseFiles(p...)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}
-
-	if err := t.ExecuteTemplate(w, "base.html", td); err != nil {
+	if err := h.templateView.ExecuteTemplate(w, "base.html", td); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
