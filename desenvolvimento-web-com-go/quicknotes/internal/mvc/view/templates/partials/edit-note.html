@@ -7,10 +7,12 @@
         <label for="content">
             <textarea name="content" id="">{{.Content}}</textarea>
         </label>
+        <label for="color">
+            <input type="color" name="color" value="{{.Color}}">
+        </label>
         <button type="submit">
             <i class="bi bi-pen"></i>
         </button>
-       
     </form>
 </article>
 {{end}}

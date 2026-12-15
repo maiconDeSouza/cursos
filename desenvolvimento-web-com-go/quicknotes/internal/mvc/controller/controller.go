@@ -16,7 +16,7 @@ type ControllerInterface interface {
 	GetNoteByID(idString string) (*model.Note, *config.Apperr)
 	NewNote(title, content string) *config.Apperr
 	DeleteNoteByID(idString string) *config.Apperr
-	UpdateNoteByID(idString, title, content string) *config.Apperr
+	UpdateNoteByID(idString, title, content, color string) *config.Apperr
 }
 
 type Controller struct {
@@ -96,7 +96,7 @@ func (c *Controller) DeleteNoteByID(idString string) *config.Apperr {
 	return nil
 }
 
-func (c *Controller) UpdateNoteByID(idString, title, content string) *config.Apperr {
+func (c *Controller) UpdateNoteByID(idString, title, content, color string) *config.Apperr {
 	id, err := uuid.Parse(idString)
 	if err != nil {
 		apperr := config.NewApperr(fmt.Errorf("UUID inválido"), http.StatusBadRequest)
@@ -114,6 +114,7 @@ func (c *Controller) UpdateNoteByID(idString, title, content string) *config.App
 		ID:      id,
 		Title:   t,
 		Content: co,
+		Color:   color,
 	}
 
 	if err := c.noteRepo.UpdateByID(id, note); err != nil {

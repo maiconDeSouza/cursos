@@ -205,9 +205,10 @@ func (h *Handler) Edit(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
 	idString := r.PathValue("id")
 	title := r.FormValue("title")
+	color := r.FormValue("color")
 	content := r.FormValue("content")
 
-	if apperr := h.controller.UpdateNoteByID(idString, title, content); apperr != nil {
+	if apperr := h.controller.UpdateNoteByID(idString, title, content, color); apperr != nil {
 		http.Error(w, apperr.Error(), apperr.Code)
 	}
 	http.Redirect(w, r, "/", http.StatusSeeOther)
