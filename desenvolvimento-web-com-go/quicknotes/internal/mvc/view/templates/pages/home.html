@@ -1,7 +1,13 @@
 {{define "title"}}  
-QuickNotes
+{{.TitlePage}}
 {{end}}
 
 {{define "content"}}
-Home
+<ul class="list">
+{{range .Notes}}
+    <li>
+        {{template "note" .}}
+    </li>
+{{end}}
+</ul>
 {{end}}

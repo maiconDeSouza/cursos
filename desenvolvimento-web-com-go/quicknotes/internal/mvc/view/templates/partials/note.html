@@ -1,0 +1,26 @@
+{{define "note"}}
+<article class="note">
+    <a href="/note/{{.ID}}">
+        <header>
+            <h2>{{.Title}}</h2>
+        </header>
+        <span>
+            {{.Content}}
+        </span>
+    </a>
+    <footer>
+        <ul>
+            <li>
+                <a href="/note/edit/{{.ID}}">
+                    <i class="bi bi-pen"></i>
+                </a>
+            </li>
+            <li>
+                <a href=" /note/delete/{{.ID}}">
+                    <i class="bi bi-trash2-fill"></i>
+                </a>
+            </li>
+        </ul>
+    </footer>
+</article>
+{{end}}

@@ -1,0 +1,16 @@
+{{define "new"}}
+<article class="new">
+    <form action="" method="post">
+        <label for="title">
+            <input type="text" name="title" placeholder="Digite o título da sua nota...">
+        </label>
+        <label for="content">
+            <textarea name="content" id="" placeholder="Digite o conteúdo da sua nota..."></textarea>
+        </label>
+        <button type="submit">
+            <i class="bi bi-pen"></i>
+        </button>
+        {{if .Err}}<p>{{.Err}}</p>{{end}}
+    </form>
+</article>
+{{end}}

@@ -5,12 +5,24 @@ import (
 	"os"
 )
 
-func InitLogger() {
-	opts := &slog.HandlerOptions{
-		AddSource: true,
-	}
+var (
+	InfoLogger  *slog.Logger
+	ErrorLogger *slog.Logger
+)
 
-	handler := slog.NewJSONHandler(os.Stdout, opts)
-	logger := slog.New(handler)
-	slog.SetDefault(logger)
+func InitLogger() {
+	// Logger simples
+	InfoLogger = slog.New(
+		slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{
+			Level: slog.LevelInfo,
+		}),
+	)
+
+	// Logger detalhado
+	ErrorLogger = slog.New(
+		slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{
+			Level:     slog.LevelError,
+			AddSource: true,
+		}),
+	)
 }

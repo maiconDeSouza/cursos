@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
-	"os"
 
 	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/mvc/controller/handler"
 )
@@ -28,15 +27,20 @@ func (s *Server) Routes() {
 	s.mux.Handle("GET /static/", http.StripPrefix("/static/", fs))
 
 	s.mux.HandleFunc("GET /", s.handler.Home)
-	s.mux.HandleFunc("GET /view/{note}", s.handler.View)
+	s.mux.HandleFunc("GET /note/{id}", s.handler.Note)
+	s.mux.HandleFunc("GET /note/new", s.handler.New)
+	s.mux.HandleFunc("POST /note/new", s.handler.Create)
+	s.mux.HandleFunc("GET /note/delete/{id}", s.handler.Delete)
+	s.mux.HandleFunc("GET /note/edit/{id}", s.handler.Edit)
+	s.mux.HandleFunc("POST /note/edit/{id}", s.handler.Update)
 
 }
 
-func (s *Server) Run() {
+func (s *Server) Run() error {
 	s.Routes()
-	fmt.Printf("Servidor rodando em http://localhost:%s\n", s.port)
+	slog.Info(fmt.Sprintf("Servidor rodando em http://localhost:%s\n", s.port))
 	if err := http.ListenAndServe(fmt.Sprintf(":%s", s.port), s.mux); err != nil {
-		slog.Error("falha ao iniciar servidor", slog.Any("error", err))
-		os.Exit(1)
+		return err
 	}
+	return nil
 }

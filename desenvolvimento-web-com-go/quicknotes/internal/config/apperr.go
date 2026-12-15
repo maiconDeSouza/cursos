@@ -5,7 +5,7 @@ type Apperr struct {
 	Code int
 }
 
-func NewApperr(err error, c int) error {
+func NewApperr(err error, c int) *Apperr {
 	return &Apperr{
 		error: err,
 		Code:  c,

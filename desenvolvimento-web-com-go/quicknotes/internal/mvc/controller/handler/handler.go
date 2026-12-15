@@ -2,57 +2,97 @@ package handler
 
 import (
 	"html/template"
-	"log/slog"
 	"net/http"
-	"os"
 	"time"
+
+	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/config"
+	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/mvc/controller"
+	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/mvc/model"
 )
 
 type TemplateData struct {
-	Date string
-	Note string
+	TitlePage string
+	Date      string
+	Note      *model.Note
+	Notes     []model.Note
+	Err       string
 }
 
 type HandlerInterface interface {
 	Home(w http.ResponseWriter, r *http.Request)
-	View(w http.ResponseWriter, r *http.Request)
+	Note(w http.ResponseWriter, r *http.Request)
+	New(w http.ResponseWriter, r *http.Request)
+	Create(w http.ResponseWriter, r *http.Request)
+	Delete(w http.ResponseWriter, r *http.Request)
+	Edit(w http.ResponseWriter, r *http.Request)
+	Update(w http.ResponseWriter, r *http.Request)
 }
 
 type Handler struct {
 	templateHome *template.Template
-	templateView *template.Template
+	templateNote *template.Template
+	TemplateNew  *template.Template
+	TemplateEdit *template.Template
+	controller   controller.ControllerInterface
 }
 
-func NewHandler() *Handler {
+func NewHandler(controller controller.ControllerInterface) (*Handler, error) {
 	// funcMap := template.FuncMap{}
 	pHome := []string{
 		"./internal/mvc/view/templates/base/base.html",
 		"./internal/mvc/view/templates/partials/header.html",
+		"./internal/mvc/view/templates/partials/note.html",
 		"./internal/mvc/view/templates/pages/home.html",
 	}
 
 	tHome, err := template.New("base").ParseFiles(pHome...)
 	if err != nil {
-		slog.Error("falha ao iniciar template home", slog.Any("error", err))
-		os.Exit(1)
+		return nil, err
 	}
 
-	pView := []string{
+	pNote := []string{
 		"./internal/mvc/view/templates/base/base.html",
 		"./internal/mvc/view/templates/partials/header.html",
-		"./internal/mvc/view/templates/pages/view.html",
+		"./internal/mvc/view/templates/partials/note.html",
+		"./internal/mvc/view/templates/pages/note.html",
 	}
 
-	tView, err := template.New("base").ParseFiles(pView...)
+	tNote, err := template.New("base").ParseFiles(pNote...)
 	if err != nil {
-		slog.Error("falha ao iniciar template view", slog.Any("error", err))
-		os.Exit(1)
+		return nil, err
+	}
+
+	pNew := []string{
+		"./internal/mvc/view/templates/base/base.html",
+		"./internal/mvc/view/templates/partials/header.html",
+		"./internal/mvc/view/templates/partials/new-note.html",
+		"./internal/mvc/view/templates/pages/new.html",
+	}
+
+	tNew, err := template.New("base").ParseFiles(pNew...)
+	if err != nil {
+		return nil, err
+	}
+
+	pEdit := []string{
+		"./internal/mvc/view/templates/base/base.html",
+		"./internal/mvc/view/templates/partials/header.html",
+		"./internal/mvc/view/templates/partials/edit-note.html",
+		"./internal/mvc/view/templates/pages/edit.html",
+	}
+
+	tEdit, err := template.New("base").ParseFiles(pEdit...)
+	if err != nil {
+		return nil, err
 	}
 
 	return &Handler{
 		templateHome: tHome,
-		templateView: tView,
-	}
+		templateNote: tNote,
+		TemplateNew:  tNew,
+		TemplateEdit: tEdit,
+		controller:   controller,
+	}, nil
 }
 
 func (h *Handler) newDate() string {
@@ -61,8 +101,15 @@ func (h *Handler) newDate() string {
 }
 
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
+	notes, err := h.controller.GetNotesAll()
+	if err != nil {
+		http.Error(w, err.Error(), err.Code)
+		return
+	}
 	td := &TemplateData{
-		Date: h.newDate(),
+		TitlePage: "QuickNotes",
+		Date:      h.newDate(),
+		Notes:     notes,
 	}
 
 	if err := h.templateHome.ExecuteTemplate(w, "base.html", td); err != nil {
@@ -70,15 +117,98 @@ func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (h *Handler) View(w http.ResponseWriter, r *http.Request) {
-	note := r.PathValue("note")
+func (h *Handler) Note(w http.ResponseWriter, r *http.Request) {
+	idString := r.PathValue("id")
+
+	note, apperr := h.controller.GetNoteByID(idString)
+	if apperr != nil {
+		http.Error(w, apperr.Error(), apperr.Code)
+	}
 
 	td := &TemplateData{
-		Date: h.newDate(),
-		Note: note,
+		TitlePage: note.Title,
+		Date:      h.newDate(),
+		Note:      note,
 	}
 
-	if err := h.templateView.ExecuteTemplate(w, "base.html", td); err != nil {
+	if err := h.templateNote.ExecuteTemplate(w, "base.html", td); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
+}
+
+func (h *Handler) New(w http.ResponseWriter, r *http.Request) {
+	td := &TemplateData{
+		TitlePage: "Criar nota",
+		Date:      h.newDate(),
+	}
+
+	if err := h.TemplateNew.ExecuteTemplate(w, "base.html", td); err != nil {
+		config.ErrorLogger.Error("Erro ao renderizar New:", "error", err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
+	title := r.FormValue("title")
+	content := r.FormValue("content")
+
+	if apperr := h.controller.NewNote(title, content); apperr != nil {
+		if apperr.Code == http.StatusBadRequest {
+			td := &TemplateData{
+				TitlePage: "Criar nota",
+				Date:      h.newDate(),
+				Err:       apperr.Error(),
+			}
+			if err := h.TemplateNew.ExecuteTemplate(w, "base.html", td); err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+		}
+
+		http.Error(w, apperr.Error(), apperr.Code)
+		return
+	}
+	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func (h *Handler) Delete(w http.ResponseWriter, r *http.Request) {
+	idString := r.PathValue("id")
+
+	if apperr := h.controller.DeleteNoteByID(idString); apperr != nil {
+		config.ErrorLogger.Error("Erro ao renderizar New:", "error", apperr)
+		http.Redirect(w, r, "/", apperr.Code)
+		return
+	}
+
+	http.Redirect(w, r, "/", http.StatusSeeOther)
+}
+
+func (h *Handler) Edit(w http.ResponseWriter, r *http.Request) {
+	idString := r.PathValue("id")
+
+	note, apperr := h.controller.GetNoteByID(idString)
+	if apperr != nil {
+		http.Error(w, apperr.Error(), apperr.Code)
+	}
+
+	td := &TemplateData{
+		TitlePage: note.Title,
+		Date:      h.newDate(),
+		Note:      note,
+	}
+
+	if err := h.TemplateEdit.ExecuteTemplate(w, "base.html", td); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
+	idString := r.PathValue("id")
+	title := r.FormValue("title")
+	content := r.FormValue("content")
+
+	if apperr := h.controller.UpdateNoteByID(idString, title, content); apperr != nil {
+		http.Error(w, apperr.Error(), apperr.Code)
+	}
+	http.Redirect(w, r, "/", http.StatusSeeOther)
 }

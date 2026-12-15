@@ -1,24 +1,26 @@
 package config
 
 import (
-	"log/slog"
 	"os"
 
 	"github.com/joho/godotenv"
 )
 
 type Env struct {
-	SERVER_PORT string
+	SERVER_PORT   string
+	DATABASE_URL  string
+	POSTGRES_PORT string
 }
 
-func InitENV() *Env {
+func InitENV() (*Env, error) {
 	err := godotenv.Load()
 	if err != nil {
-		slog.Error("Error loading .env file")
-		os.Exit(1)
+		return nil, err
 	}
 
 	return &Env{
-		SERVER_PORT: os.Getenv("SERVER_PORT"),
-	}
+		SERVER_PORT:   os.Getenv("SERVER_PORT"),
+		DATABASE_URL:  os.Getenv("DATABASE_URL"),
+		POSTGRES_PORT: os.Getenv("POSTGRES_PORT"),
+	}, nil
 }
