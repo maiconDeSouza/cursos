@@ -30,7 +30,7 @@ func (s *Server) Routes() {
 	s.mux.HandleFunc("GET /note/{id}", s.handler.Note)
 	s.mux.HandleFunc("GET /note/new", s.handler.New)
 	s.mux.HandleFunc("POST /note/new", s.handler.Create)
-	s.mux.HandleFunc("GET /note/delete/{id}", s.handler.Delete)
+	s.mux.HandleFunc("DELETE /note/delete/{id}", s.handler.Delete)
 	s.mux.HandleFunc("GET /note/edit/{id}", s.handler.Edit)
 	s.mux.HandleFunc("POST /note/edit/{id}", s.handler.Update)
 

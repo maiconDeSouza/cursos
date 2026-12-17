@@ -23,5 +23,32 @@
             <p class="container">&copy; {{.Date}} por Maicon Souza. Todos os direitos reservados.</p>
         </div>
     </footer>
+        {{block "script" .}}
+            <script>
+                const del = document.querySelectorAll(".action-delete")
+
+                del.forEach(d => {
+                    d.addEventListener("click", async e => {
+                        e.preventDefault()
+
+                        if (!confirm("Tem certeza que deseja excluir este item?")) {
+                            return
+                        }
+
+                        const id = e.currentTarget.dataset.id
+
+                        const response = await fetch(`/note/delete/${id}`, {
+                            method: "DELETE"
+                        })
+
+                        if (response.ok) {
+                            window.location.href = "/"
+                        } else {
+                            alert("Erro ao excluir a nota.")
+                        }
+                    })
+                })
+            </script>
+        {{end}}
 </body>
 </html>
