@@ -26,7 +26,8 @@ func main() {
 	}
 
 	repoNote := repository.NewNoteRepo(db)
-	controller := controller.NewController(repoNote)
+	repoUser := repository.NewUserRepo(db)
+	controller := controller.NewController(repoNote, repoUser)
 
 	handler, err := handler.NewHandler(controller)
 	if err != nil {

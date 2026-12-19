@@ -6,10 +6,13 @@ import (
 	"strings"
 	"uuid"
 
+	"github.com/go-playground/validator/v10"
 	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/config"
 	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/mvc/model"
 	"github.com/maiconDeSouza/cursos/tree/main/desenvolvimento-web-com-go/quicknotes/internal/mvc/model/repository"
 )
+
+var validate = validator.New()
 
 type ControllerInterface interface {
 	GetNotesAll() ([]model.Note, *config.Apperr)
@@ -17,15 +20,18 @@ type ControllerInterface interface {
 	NewNote(title, content string) *config.Apperr
 	DeleteNoteByID(idString string) *config.Apperr
 	UpdateNoteByID(idString, title, content, color string) *config.Apperr
+	CreateUser(userReq *model.UserRequest) *config.Apperr
 }
 
 type Controller struct {
 	noteRepo repository.NoteInterface
+	userRepo repository.UserInterface
 }
 
-func NewController(noteRepo repository.NoteInterface) *Controller {
+func NewController(noteRepo repository.NoteInterface, userRepo repository.UserInterface) *Controller {
 	return &Controller{
 		noteRepo: noteRepo,
+		userRepo: userRepo,
 	}
 }
 
@@ -118,6 +124,27 @@ func (c *Controller) UpdateNoteByID(idString, title, content, color string) *con
 	}
 
 	if err := c.noteRepo.UpdateByID(id, note); err != nil {
+		return config.NewApperr(fmt.Errorf("Erro no servidor"), http.StatusInternalServerError)
+	}
+
+	return nil
+}
+
+func (c *Controller) CreateUser(userReq *model.UserRequest) *config.Apperr {
+	if err := validate.Struct(userReq); err != nil {
+		return config.NewApperr(err, http.StatusBadRequest)
+	}
+
+	if userReq.Password != userReq.ReapetPassword {
+		return config.NewApperr(fmt.Errorf("As senhas tem que ser iguais"), http.StatusBadRequest)
+	}
+
+	user := &model.User{
+		Email:    userReq.Email,
+		Password: userReq.Password,
+	}
+
+	if err := c.userRepo.Create(user); err != nil {
 		return config.NewApperr(fmt.Errorf("Erro no servidor"), http.StatusInternalServerError)
 	}
 

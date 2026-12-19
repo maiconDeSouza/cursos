@@ -16,6 +16,8 @@ type TemplateData struct {
 	Note      *model.Note
 	Notes     []model.Note
 	Err       string
+	Errors    []string
+	Logged    bool
 }
 
 type HandlerInterface interface {
@@ -213,3 +215,16 @@ func (h *Handler) Update(w http.ResponseWriter, r *http.Request) {
 	}
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
+
+// func (h *Handler) CreateUser(w http.ResponseWriter, r *http.Request) {
+// 	user := &model.UserRequest{
+// 		Email:          r.FormValue("email"),
+// 		Password:       r.FormValue("pass"),
+// 		ReapetPassword: r.FormValue("reapet"),
+// 	}
+
+// 	if apperr := h.controller.CreateUser(user); apperr != nil {
+
+// 	}
+
+// }

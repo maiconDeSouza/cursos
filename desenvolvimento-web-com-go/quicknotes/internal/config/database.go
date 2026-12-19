@@ -21,6 +21,11 @@ func ConnectDB(env *Env) (*gorm.DB, error) {
 		return nil, err
 	}
 
+	err = db.AutoMigrate(&model.User{})
+	if err != nil {
+		return nil, err
+	}
+
 	slog.Info("Banco de dados Postgres subiu!", "Na porta", env.POSTGRES_PORT)
 	return db, nil
 }
