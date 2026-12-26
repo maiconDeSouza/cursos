@@ -1,0 +1,16 @@
+.footer {
+    background-color: var( --bg-surface);
+    display: flex;
+    align-items: center;
+}
+
+.footer div {
+    background-color: var(--color-primary);
+    width: 100%;
+}
+
+.footer div p {
+    font-size: var(--text-sm);
+    color: var(--text-inverse);
+    text-align: center;
+}

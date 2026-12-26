@@ -1,15 +1,18 @@
 package config
 
 import (
+	"fmt"
 	"os"
+	"strings"
 
 	"github.com/joho/godotenv"
 )
 
 type Env struct {
-	SERVER_PORT   string
-	DATABASE_URL  string
-	POSTGRES_PORT string
+	ServerPort   string
+	DatabaseURL  string
+	PostgresPort string
+	CookieAuth   string
 }
 
 func InitENV() (*Env, error) {
@@ -17,10 +20,31 @@ func InitENV() (*Env, error) {
 	if err != nil {
 		return nil, err
 	}
+	sp := os.Getenv("SERVER_PORT")
+	du := os.Getenv("DATABASE_URL")
+	pp := os.Getenv("POSTGRES_PORT")
+	ca := os.Getenv("COOKIE_AUTH")
+
+	if blank := isBlank(sp, du, pp, ca); blank {
+		return nil, fmt.Errorf("Uma ou mais variáveis de ambiente obrigatórias não foram definidas ou estão vazias no arquivo .env.")
+	}
 
 	return &Env{
-		SERVER_PORT:   os.Getenv("SERVER_PORT"),
-		DATABASE_URL:  os.Getenv("DATABASE_URL"),
-		POSTGRES_PORT: os.Getenv("POSTGRES_PORT"),
+		ServerPort:   sp,
+		DatabaseURL:  du,
+		PostgresPort: pp,
+		CookieAuth:   ca,
 	}, nil
+}
+
+func isBlank(str ...string) bool {
+	blank := false
+
+	for _, s := range str {
+		if strings.TrimSpace(s) == "" {
+			blank = true
+		}
+	}
+
+	return blank
 }

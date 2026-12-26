@@ -1,0 +1,32 @@
+{{define "note"}}
+<li class="note" style="--note-bg: {{.Color}};">
+    
+    <article>
+        <header>
+            <h3>{{.Title}}</h3>
+        </header>
+        <p class="note-content">
+            {{.Content}}
+        </p>
+        <footer>
+            <ul>
+                <li>
+                    <a href="/note/{{.ID}}" class="action-view" title="Visualizar nota" aria-label="Visualizar nota">
+                        <i class="bi bi-eye-fill"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="/note/edit/{{.ID}}" class="action-edit" title="Editar nota" aria-label="Editar nota">
+                        <i class="bi bi-pencil-fill"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="" class="action-delete" data-id="{{.ID}}" title="Excluir nota" aria-label="Excluir nota">
+                        <i class="bi bi-trash3"></i>
+                    </a>
+                </li>
+            </ul>
+        </footer>
+    </article>
+</li>
+{{end}}

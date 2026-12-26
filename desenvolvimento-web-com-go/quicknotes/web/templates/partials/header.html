@@ -1,0 +1,28 @@
+{{define "header"}}
+<header class="header">
+    <div class="logo">QuickNotes</div>
+    <nav>
+        <ul class="container">
+            {{ if eq .Model "User" }}
+                <li>
+                    <a href="/">Login</a>
+                </li>
+                <li>
+                    <a href="/register">Criar conta</a>
+                </li>
+            {{end}}
+            {{ if eq .Model "Note" }}
+                <li>
+                    <a href="/note">Notas</a>
+                </li>
+                <li>
+                    <a href="/new">Criar Nota</a>
+                </li>
+                <li>
+                    <a href="/register">Fazer Logout</a>
+                </li>
+            {{end}}
+        </ul>
+    </nav>
+</header>
+{{end}}

@@ -1,0 +1,29 @@
+{{define "title"}}{{.Title}}{{end}}
+{{define "content"}}
+<section class="note-view-section">
+    <article class="note-view-card" style="--note-bg: {{.Note.Color}};">
+        <header>
+            <h1>{{.Note.Title}}</h1>
+        </header>
+
+        <div class="note-view-content">
+            <p>{{.Note.Content}}</p>
+        </div>
+
+        <footer>
+            <ul>
+                <li>
+                    <a href="/note/edit/{{.Note.ID}}" class="action-edit" title="Editar nota" aria-label="Editar nota">
+                        <i class="bi bi-pencil-fill"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="" class="action-delete" data-id="{{.Note.ID}}" title="Excluir nota" aria-label="Excluir nota">
+                        <i class="bi bi-trash3"></i>
+                    </a>
+                </li>
+            </ul>
+        </footer>
+    </article>
+</section>
+{{end}}

@@ -1,0 +1,62 @@
+{{define "title"}}{{.Title}}{{end}}
+{{define "content"}}
+<div class="note-form-page">
+    <h2>Nova Nota <span>QuickNotes</span></h2>
+
+    <form action="/note/edit/{{.Note.ID}}" method="post" class="note-form">
+        {{if .ErroResult}}
+        <ul class="form-errors" role="alert">
+            {{range .ErroResult.Errors}}
+            <li class="error">{{.Field}} - {{.Message}}</li>
+            {{end}}
+        </ul>
+        {{end}}
+
+        <div class="form-group">
+            <label for="title">Título</label>
+            <input type="text" name="title" id="title" placeholder="Ex: Lista de compras" required value="{{.Note.Title}}">
+        </div>
+
+        <div class="form-group">
+            <label for="content">Conteúdo <span class="optional">(opcional)</span></label>
+            <textarea name="content" id="content" rows="5" placeholder="Escreva os detalhes da sua nota...">{{.Note.Content}}</textarea>
+        </div>
+
+        <fieldset class="color-picker">
+            <legend>Cor da nota</legend>
+            <div class="color-options">
+                <label class="color-option" style="--swatch-bg: var(--note-yellow-bg); --swatch-border: var(--note-yellow-border);">
+                    <input type="radio" name="color" value="#fef9c3" {{if or (eq .Note.Color "#fef9c3") (eq .Note.Color "")}}checked{{end}}>
+                    <span class="swatch" title="Amarelo"></span>
+                </label>
+
+                <label class="color-option" style="--swatch-bg: var(--note-blue-bg); --swatch-border: var(--note-blue-border);">
+                    <input type="radio" name="color" value="#dbeafe" {{if eq .Note.Color "#dbeafe"}}checked{{end}}>
+                    <span class="swatch" title="Azul"></span>
+                </label>
+
+                <label class="color-option" style="--swatch-bg: var(--note-green-bg); --swatch-border: var(--note-green-border);">
+                    <input type="radio" name="color" value="#dcfce7" {{if eq .Note.Color "#dcfce7"}}checked{{end}}>
+                    <span class="swatch" title="Verde"></span>
+                </label>
+
+                <label class="color-option" style="--swatch-bg: var(--note-pink-bg); --swatch-border: var(--note-pink-border);">
+                    <input type="radio" name="color" value="#fce7f3" {{if eq .Note.Color "#fce7f3"}}checked{{end}}>
+                    <span class="swatch" title="Rosa"></span>
+                </label>
+
+                <label class="color-option" style="--swatch-bg: var(--note-purple-bg); --swatch-border: var(--note-purple-border);">
+                    <input type="radio" name="color" value="#f3e8ff" {{if eq .Note.Color "#f3e8ff"}}checked{{end}}>
+                    <span class="swatch" title="Roxo"></span>
+                </label>
+            </div>
+        </fieldset>
+
+
+        <div class="form-actions">
+            <a href="/note" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-primary">Salvar Nota</button>
+        </div>
+    </form>
+</div>
+{{end}}

@@ -1,0 +1,23 @@
+{{define "title"}}  
+quicknotes
+{{end}}
+
+{{define "content"}}
+<div class="login">
+    <h2>Login <span>QuickNotes</span></h2>
+    <form action="/register" method="post">
+        {{if .ErroResult}}
+        <ul class="form-errors" role="alert">
+            {{range .ErroResult.Errors}}
+            <li class="error">{{.Field}} - {{.Message}}</li>
+            {{end}}
+        </ul>
+        {{end}}
+        <input type="email" name="email" id="email" placeholder="email">
+        <input type="password" name="password" id="password" placeholder="senha">
+        <input type="password" name="reapet" id="reapet" placeholder="repita a senha">
+        <button type="submit">Enviar</button>
+    </form>
+    <a href="/">Fazer o Login</a>
+</div>
+{{end}}

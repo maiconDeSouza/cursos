@@ -1,0 +1,118 @@
+.notes-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.notes-section > h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+/* Grid responsivo estilo mural de notas */
+.notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+    gap: var(--space-lg);
+    align-items: stretch;
+}
+
+.note {
+    display: flex;
+}
+
+.note article {
+    width: 100%;
+    min-height: 12rem;
+    padding: var(--space-lg);
+    background-color: var(--note-bg, var(--note-yellow-bg));
+    border: var(--border-width) solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.note article:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.note header h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.note .note-content {
+    flex: 1;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text-secondary);
+    white-space: pre-line; /* Mantém as quebras de linha digitadas no textarea */
+    word-break: break-word;
+}
+
+.note footer {
+    padding-top: var(--space-xs);
+    border-top: var(--border-width) solid rgba(0, 0, 0, 0.06);
+}
+
+.note footer ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.note footer a {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    background-color: rgba(255, 255, 255, 0.55);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.note footer a:hover {
+    transform: scale(1.08);
+}
+
+.note footer a.action-view:hover {
+    background-color: var(--color-view, var(--text-primary));
+    color: var(--text-inverse);
+}
+
+.note footer a.action-edit:hover {
+    background-color: var(--color-edit);
+    color: var(--text-inverse);
+}
+
+.note footer a.action-delete:hover {
+    background-color: var(--color-delete);
+    color: var(--text-inverse);
+}
+
+/* Estado vazio */
+.notes-empty {
+    grid-column: 1 / -1;
+    padding: var(--space-2xl);
+    text-align: center;
+    background-color: var(--bg-surface);
+    border: var(--border-width) dashed var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: var(--text-base);
+}

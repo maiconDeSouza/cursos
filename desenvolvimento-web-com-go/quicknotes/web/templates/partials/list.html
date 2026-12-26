@@ -1,0 +1,9 @@
+{{define "list"}}
+<ul class="notes">
+    {{range .Notes}}
+        {{block "note" .}}{{end}}
+    {{else}}
+        {{template "notes-empty" .}}
+    {{end}}
+</ul>
+{{end}}

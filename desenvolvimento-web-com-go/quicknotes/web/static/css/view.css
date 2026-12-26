@@ -1,0 +1,95 @@
+.note-view-section {
+    max-width: 48rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.note-view-nav {
+    display: flex;
+    align-items: center;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-back:hover {
+    color: var(--text-primary);
+    transform: translateX(-2px);
+}
+
+.note-view-card {
+    padding: var(--space-2xl);
+    background-color: var(--note-bg, var(--note-yellow-bg));
+    border: var(--border-width) solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.note-view-card header h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl, 2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.note-view-content {
+    min-height: 14rem;
+    font-size: var(--text-lg, 1.125rem);
+    line-height: 1.7;
+    color: var(--text-secondary);
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+.note-view-card footer {
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid rgba(0, 0, 0, 0.08);
+}
+
+.note-view-card footer ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.note-view-card footer a {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    background-color: rgba(255, 255, 255, 0.65);
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.note-view-card footer a:hover {
+    transform: scale(1.08);
+}
+
+.note-view-card footer a.action-edit:hover {
+    background-color: var(--color-edit);
+    color: var(--text-inverse);
+}
+
+.note-view-card footer a.action-delete:hover {
+    background-color: var(--color-delete);
+    color: var(--text-inverse);
+}
